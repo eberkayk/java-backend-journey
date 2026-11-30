@@ -361,12 +361,14 @@
 - Commit: evet
 - Enerji/motivasyon (1-5): 3
 
-### Gün X — tarih
-- Süre: _ saat
-- Ne öğrendim (3 madde):
-- Ne takıldı:
-- Commit: evet/hayır
-- Enerji/motivasyon (1-5):
+### Gün 44 — 30.11.2026
+- Süre: 2 saat
+- Ne öğrendim (3 madde): a. Spring IoC/DI: new'i artık Spring çağırıyor; @Repository/@RestController etiketli sınıflardan bean yapıyor, constructor parametresini uygun tipte bean ile dolduruyor; önce bağımlılığı (repo), sonra controller'ı oluşturuyor
+  b. Spring Boot projesi (start.spring.io, 4.2.0): @SpringBootApplication paketi tarıyor, @GetMapping("/todos") → dönen List'i Jackson otomatik JSON yapıyor; etiket eksikse "required a bean of type ... that could not be found" hatası
+  c. Linked list (ListNode, cur = cur.next): LC 876 iki yolla (sayıp n/2 adım; slow/fast tek tur); SQL 1158: LEFT JOIN'de şart ON'a yazılır, COUNT(sütun) NULL'u saymaz
+- Ne takıldı: slow/fast while şartında || yazdım, fast null olunca NPE olurdu, && olmalı (önce null kontrolü); SQL 1158'de 2019 şartını WHERE'e koydum (siparişsiz kullanıcı siliniyor) ve COUNT(*) kullandım (siparişsize 1 veriyor)
+- Commit: evet
+- Enerji/motivasyon (1-5): 3
 
 ### Gün X — tarih
 - Süre: _ saat
