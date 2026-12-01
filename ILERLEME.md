@@ -377,7 +377,7 @@
   c. LC 206: prev/cur/next ile okları ters çevirmek (önce next'i not al, sonra cur.next = prev); SQL 1084: "sadece" aralıkta satılanlar = GROUP BY + HAVING MIN >= başlangıç AND MAX <= bitiş
 - Ne takıldı:  LC 206'da prev/cur ilerletmeyi soyut anlayamadım, sıra/parmak örneğiyle oturdu; ilk denemede cur.next = prev satırı yoktu, while şartını cur.next != null yazdım (son düğüm işlenmiyor, head null'da NPE), cur döndürdüm (prev olmalı). Isınmada orElse'in Optional değil içindeki değeri döndürdüğünü ve null head'de cur.next'in NPE verdiğini kaçırdım
 - Commit: evet
-- Enerji/motivasyon (1-5): 
+- Enerji/motivasyon (1-5): 3
 
 ### Gün X — tarih
 - Süre: _ saat
