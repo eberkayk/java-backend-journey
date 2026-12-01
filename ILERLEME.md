@@ -370,12 +370,14 @@
 - Commit: evet
 - Enerji/motivasyon (1-5): 3
 
-### Gün X — tarih
-- Süre: _ saat
-- Ne öğrendim (3 madde):
-- Ne takıldı:
-- Commit: evet/hayır
-- Enerji/motivasyon (1-5):
+### Gün 45 — 01.12.2026
+- Süre: 3 saat
+- Ne öğrendim (3 madde): a. Service katmanı (garson/aşçı/kiler): Controller sadece HTTP, kurallar (boş başlık, userId <= 0) Service'te, veri Repository'de; basit metodlarda service sadece repo'yu çağırır ama düzen hep Controller → Service → Repository
+  b. @PathVariable (/todos/5), @RequestParam(required = false) Integer (/todos?userId=2), @RequestBody (JSON → record); ResponseEntity ile status seçmek: ok 200, created 201 + Location, noContent 204, notFound 404, badRequest 400. "abc" id, bozuk JSON ve PUT (405 + Allow) için 400/405'i Spring kendisi veriyor
+  c. LC 206: prev/cur/next ile okları ters çevirmek (önce next'i not al, sonra cur.next = prev); SQL 1084: "sadece" aralıkta satılanlar = GROUP BY + HAVING MIN >= başlangıç AND MAX <= bitiş
+- Ne takıldı:  LC 206'da prev/cur ilerletmeyi soyut anlayamadım, sıra/parmak örneğiyle oturdu; ilk denemede cur.next = prev satırı yoktu, while şartını cur.next != null yazdım (son düğüm işlenmiyor, head null'da NPE), cur döndürdüm (prev olmalı). Isınmada orElse'in Optional değil içindeki değeri döndürdüğünü ve null head'de cur.next'in NPE verdiğini kaçırdım
+- Commit: evet
+- Enerji/motivasyon (1-5): 
 
 ### Gün X — tarih
 - Süre: _ saat
