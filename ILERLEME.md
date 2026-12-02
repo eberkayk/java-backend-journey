@@ -379,12 +379,14 @@
 - Commit: evet
 - Enerji/motivasyon (1-5): 3
 
-### Gün X — tarih
-- Süre: _ saat
-- Ne öğrendim (3 madde):
-- Ne takıldı:
-- Commit: evet/hayır
-- Enerji/motivasyon (1-5):
+### Gün 46 — 02.12.2026
+- Süre: 2 saat
+- Ne öğrendim (3 madde):  a. @RestControllerAdvice (şikayet masası): yakalanmayan exception controller'dan yukarı tırmanır, Spring @ExceptionHandler(X.class) olan metodu çalıştırır, onun döndürdüğü ResponseEntity cevap olur; handler yoksa 500. Hata body'si ErrorResponse(status, message)
+  b. Kendi exception'ım TodoNotFoundException (RuntimeException → throws gerekmez): service bulamazsa fırlatır, handler 404 yapar, controller sadece mutlu yolu yazar (düz Todo dönünce 200'ü Spring koyar). Validation: starter-validation + record alanında @NotBlank/@Positive + controller'da @Valid; kural bozuksa metot hiç çalışmaz, MethodArgumentNotValidException → getFieldErrors().get(0) ile "title must not be blank"
+  c. LC 21: dummy düğüm + tail ile iki sıralı listeyi birleştirmek, her turda alınan listeyi ve tail'i ilerletmek, kalanı tek hamlede bağlamak. ListNode next = sıradaki düğümün ADRESİ (içinde düğüm yok). SQL 1407: LEFT JOIN + COALESCE(SUM(...), 0), aynı isimler için GROUP BY u.id
+- Ne takıldı: Handler parametresine IllegalArgumentException yerine IllegalAccessException yazdım (otomatik tamamlama), 500 almaya devam ettim. ListNode'un kendi tipinde alanı olmasını anlamadım, Person/bestFriend + adres kâğıdı örneğiyle oturdu. LC 21'de ilk denemede list1/list2/tail'i ilerletmedim (TLE), while şartını .next != null yazdım (NPE). Isınmada RuntimeException'ın throws olmadan derlendiğini ve exception'dan sonraki satırın çalışmadığını kaçırdım
+- Commit: evet
+- Enerji/motivasyon (1-5): 3
 
 ### Gün X — tarih
 - Süre: _ saat
