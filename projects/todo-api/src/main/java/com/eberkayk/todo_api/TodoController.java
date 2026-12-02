@@ -1,5 +1,6 @@
 package com.eberkayk.todo_api;
 
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -25,31 +26,19 @@ public class TodoController {
     }
 
     @GetMapping("/todos/{id}")
-    ResponseEntity<Todo> getTodosById(@PathVariable int id) {
-        Optional<Todo> todo = service.findById(id);
-        if (todo.isPresent()) {
-            return ResponseEntity.ok(todo.get());
-        } else {
-            return ResponseEntity.notFound().build();
-        }
+    Todo getTodosById(@PathVariable int id) {
+        return service.findById(id);
     }
 
     @PostMapping("/todos")
-    ResponseEntity<Todo> postTodo(@RequestBody CreateTodoRequest req) {
-        try {
-            Todo todo = service.create(req.title(), req.userId());
-            return ResponseEntity.created(URI.create("/todos/" + todo.id())).body(todo);
-        } catch (IllegalArgumentException e) {
-            return ResponseEntity.badRequest().build();
-        }
+    ResponseEntity<Todo> postTodo(@Valid @RequestBody CreateTodoRequest req) {
+        Todo todo = service.create(req.title(), req.userId());
+        return ResponseEntity.created(URI.create("/todos/" + todo.id())).body(todo);
     }
 
     @DeleteMapping("/todos/{id}")
     ResponseEntity<Void> deleteTodoWithId(@PathVariable int id) {
-        if (service.delete(id)) {
-            return ResponseEntity.noContent().build();
-        } else {
-            return ResponseEntity.notFound().build();
-        }
+        service.delete(id);
+        return ResponseEntity.noContent().build();
     }
 }

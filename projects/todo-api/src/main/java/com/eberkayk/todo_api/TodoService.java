@@ -17,8 +17,8 @@ public class TodoService {
         return repo.findAll();
     }
 
-    public Optional<Todo> findById(int id) {
-        return repo.findById(id);
+    public Todo findById(int id) {
+        return repo.findById(id).orElseThrow(() -> new TodoNotFoundException(id));
     }
 
     public List<Todo> findByUser(int userId) {
@@ -35,7 +35,9 @@ public class TodoService {
         return repo.create(title, userId);
     }
 
-    public boolean delete(int id) {
-        return repo.deleteById(id);
+    public void delete(int id) {
+        if (!repo.deleteById(id)) {
+            throw new TodoNotFoundException(id);
+        }
     }
 }

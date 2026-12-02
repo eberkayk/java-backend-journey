@@ -1,4 +1,7 @@
 package com.eberkayk.todo_api;
 
-public record CreateTodoRequest(String title, int userId) {
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Positive;
+
+public record CreateTodoRequest(@NotBlank String title, @Positive int userId) {
 }
