@@ -388,12 +388,14 @@
 - Commit: evet
 - Enerji/motivasyon (1-5): 3
 
-### Gün X — tarih
-- Süre: _ saat
-- Ne öğrendim (3 madde):
-- Ne takıldı:
-- Commit: evet/hayır
-- Enerji/motivasyon (1-5):
+### Gün 47 — 03.12.2026
+- Süre: 1 saat
+- Ne öğrendim (3 madde):  a. PUT /todos/{id} = "bu id'dekini komple değiştir": id URL'den, yeni hal body'den, userId eskisinden kalır. Record değişmediği için güncelleme = yeni Todo oluşturup map.put ile aynı anahtarın üstüne yazmak (repo.save). Her işlemin kendi request record'u var (CreateTodoRequest ≠ UpdateTodoRequest)
+  b. DTO = sadece veri taşıyan kutu (request/response/error). GET /todos/stats → TodoStats(total, completed, open), entity'nin şekline bağlı değil. count() long döner, Math.toIntExact ile int'e çevirdim. Service'teki findById'ı tekrar kullanınca PUT'ta 404 ve 400 hiç ek kod yazmadan geldi. Spring /todos/stats ile /todos/{id} arasında daha spesifik olanı seçer
+  c. LC 83: sıralı listede tekrar hep bir sonraki node'dadır. Aynıysa cur.next = cur.next.next (cur yerinde kalır), değilse cur = cur.next, sonunda return head. SQL 627: UPDATE ... SET sex = CASE WHEN ... THEN ... ELSE ... END
+- Ne takıldı: update'te service'teki findById yerine repo.findById(id).get() yazdım (99 için 500 dönecekti). LC 83'te node'ları .val yerine == ile karşılaştırdım, iç while'da null kontrolü yoktu, boş listeyi (head == null) düşünmedim. Isınmada catch bloğunun exception mesajını kendiliğinden yazdırdığını sandım
+- Commit: evet
+- Enerji/motivasyon (1-5): 3
 
 ### Gün X — tarih
 - Süre: _ saat
