@@ -48,4 +48,10 @@ public class InMemoryTodoRepository implements TodoRepository {
     public boolean deleteById(int id) {
         return todos.remove(id) != null;
     }
+
+    @Override
+    public Todo save(Todo todo) {
+        todos.put(todo.id(), todo);
+        return todo;
+    }
 }

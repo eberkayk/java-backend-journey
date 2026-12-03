@@ -41,4 +41,14 @@ public class TodoController {
         service.delete(id);
         return ResponseEntity.noContent().build();
     }
+
+    @PutMapping("/todos/{id}")
+    Todo putTodo(@PathVariable int id, @Valid @RequestBody UpdateTodoRequest req) {
+        return service.update(id, req.title(), req.completed());
+    }
+
+    @GetMapping("/todos/stats")
+    TodoStats getStats() {
+        return service.stats();
+    }
 }

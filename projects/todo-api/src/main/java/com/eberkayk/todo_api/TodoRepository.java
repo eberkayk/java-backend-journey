@@ -9,4 +9,5 @@ public interface TodoRepository {
     Optional<Todo> findById(int id);
     Todo create(String title, int userId);
     boolean deleteById(int id);
+    Todo save(Todo todo);
 }

@@ -40,4 +40,18 @@ public class TodoService {
             throw new TodoNotFoundException(id);
         }
     }
+
+    public Todo update(int id, String title, boolean completed) {
+        Todo todo = findById(id);
+        Todo newTodo = new Todo(todo.userId(), id, title, completed);
+        repo.save(newTodo);
+        return newTodo;
+    }
+
+    public TodoStats stats() {
+        int total = repo.findAll().size();
+        int completed = Math.toIntExact(repo.findAll().stream().filter(Todo::completed).count());
+        int open = total - completed;
+        return new TodoStats(total, completed, open);
+    }
 }
