@@ -397,6 +397,15 @@
 - Commit: evet
 - Enerji/motivasyon (1-5): 3
 
+### Gün 48 — 04.12.2026
+- Süre: 2 saat
+- Ne öğrendim (3 madde):  a. Tarih-saat JSON'da metin olarak gider ("2026-12-20T14:00:00", ISO-8601); alan LocalDateTime olunca Spring kendisi çevirir. Metin olmayan alana @NotBlank değil @NotNull, geçmiş tarihi engellemek için @Future
+  b. Validation (400) sadece isteğe bakar; "o saat dolu mu" gibi mevcut veriye bakan iş kuralı service'te kontrol edilir → kendi exception'ım (AppointmentConflictException) + handler → 409 Conflict. Randevu API (Proje 1) iskeleti kuruldu
+  c. LC 141: yavaş/hızlı işaretçi (Floyd) — halka varsa fast slow'u yakalar (slow == fast, aynı node), yoksa fast null'a ulaşır. SQL 1729: GROUP BY + COUNT + ORDER BY
+- Ne takıldı: Handler'ı olmayan exception'ın 404 değil 500 döneceğini karıştırdım (handler sadece kendi tipini yakalar). LC 141'de döngü koşuluna fast.next != null'ı da eklemem gerektiğini atladım
+- Commit: evet
+- Enerji/motivasyon (1-5): 3
+
 ### Gün X — tarih
 - Süre: _ saat
 - Ne öğrendim (3 madde):
