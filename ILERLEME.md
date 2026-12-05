@@ -406,12 +406,12 @@
 - Commit: evet
 - Enerji/motivasyon (1-5): 3
 
-### Gün X — tarih
-- Süre: _ saat
-- Ne öğrendim (3 madde):
-- Ne takıldı:
-- Commit: evet/hayır
-- Enerji/motivasyon (1-5):
+### Gün 49 — 05.12.2026
+- Süre: 3 saat
+- Ne öğrendim (3 madde): @RestController ile @Controller farkı (body mi, sayfa adı mı); bean = Spring'in kurduğu nesne; dummy düğümle baştan silme; iki kolonla GROUP BY
+- Ne takıldı: Annotation'sız controller'da uygulamanın açılıp 404 vermesi, eksik primitive alanda Spring'in kendi 400'ü, orElseThrow → NoSuchElementException
+- Commit: evet
+- Enerji/motivasyon (1-5): 3
 
 ### Gün X — tarih
 - Süre: _ saat
@@ -446,3 +446,4 @@
 | 5     | 2 – 15 Kas     | Tamam           | 72.5       | kapı sınavı, 5b yerine SQL'e geçiş   |
 | 6     | 16 – 22 Kas    | Tamam           | 60         | SQL'de okuma ve filtreler, JDBC detay|
 | 7     | 23 – 28 Kas    | Tamam           | 85         | en iyi sınav, sıfırdan kod yazabildim|
+| 8     | 30 Kas – 5 Ara | Tamam           | 83         | Spring API sıfırdan, 2 küçük hata    |
