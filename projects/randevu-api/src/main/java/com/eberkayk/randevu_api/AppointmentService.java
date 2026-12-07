@@ -31,6 +31,6 @@ public class AppointmentService {
         if (repo.existsByStartTime(startTime)) {
             throw new AppointmentConflictException(startTime);
         }
-        return repo.create(customerName, startTime);
+        return repo.save(new Appointment(customerName, startTime));
     }
 }
