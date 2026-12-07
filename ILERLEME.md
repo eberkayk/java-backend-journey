@@ -20,6 +20,13 @@
 Şablon (her gün sonunda kopyala-doldur):
 
 ```
+### Gün 50 — 07.12.2026
+- Süre: 3 saat
+- Ne öğrendim (3 madde): JPA = standart, Hibernate = onu uygulayan ve SQL'i yazan tercüman; entity record olamaz (boş constructor + final alanlar), id'yi IDENTITY ile PostgreSQL verir; JpaRepository'yi extend edince implementasyonu Spring üretir, existsByX gibi metodlar adından sorguya çevrilir
+- Ne takıldı: RND-1 planında implementasyon sınıfı yazılacağını sandım, record→class değişince service/controller'ın da etkileneceğini atladım; LC 234'te "ortadan böl + ikinci yarıyı ters çevir" fikrini kendim bulamadım; reverse sonrası eski head'in next'i null (S3)
+- Commit: evet
+- Enerji/motivasyon (1-5): 3
+
 ### Gün X — tarih
 - Süre: _ saat
 - Ne öğrendim (3 madde):
