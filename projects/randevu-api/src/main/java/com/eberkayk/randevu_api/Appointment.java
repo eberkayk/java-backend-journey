@@ -9,7 +9,9 @@ public class Appointment {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
+    @Column(nullable = false)
     private String customerName;
+    @Column(nullable = false, unique = true)
     private LocalDateTime startTime;
 
     protected Appointment(){}

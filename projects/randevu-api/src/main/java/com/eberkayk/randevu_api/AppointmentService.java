@@ -33,4 +33,11 @@ public class AppointmentService {
         }
         return repo.save(new Appointment(customerName, startTime));
     }
+
+    public void delete(int id) {
+        if (repo.findById(id).isEmpty()) {
+            throw new AppointmentNotFoundException(id);
+        }
+        repo.deleteById(id);
+    }
 }

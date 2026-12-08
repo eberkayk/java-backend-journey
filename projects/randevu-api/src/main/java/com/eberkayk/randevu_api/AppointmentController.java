@@ -30,4 +30,10 @@ public class AppointmentController {
         Appointment appointment = service.create(req.customerName(), req.startTime());
         return ResponseEntity.created(URI.create("/appointments/" + appointment.getId())).body(appointment);
     }
+
+    @DeleteMapping("/appointments/{id}")
+    ResponseEntity<Void> deleteAppointment(@PathVariable int id) {
+        service.delete(id);
+        return ResponseEntity.noContent().build();
+    }
 }
