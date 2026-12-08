@@ -420,6 +420,13 @@
 - Commit: evet
 - Enerji/motivasyon (1-5): 3
 
+### Gün 51 — 08.12.2026
+- Süre: 3 saat
+- Ne öğrendim (3 madde): DTO validation sadece API'den geleni durdurur, @Column(nullable = false / unique = true) ile kural veritabanına konunca psql'den gelen bile reddedilir; ddl-auto=update var olan sütunu değiştirmez (tabloyu silip yeniden oluşturmak gerekti → Flyway); RND-2'yi kendim planlayıp DELETE → 204 / 404 yazdım (ResponseEntity<Void>, noContent().build())
+- Ne takıldı: Controller'daki DELETE metodunda service.delete(id) çağırmayı unuttum, istek silmeden 204 döndü (D4/D5'te fark edildi)
+- Commit: evet
+- Enerji/motivasyon (1-5): 3
+
 ### Gün X — tarih
 - Süre: _ saat
 - Ne öğrendim (3 madde):
