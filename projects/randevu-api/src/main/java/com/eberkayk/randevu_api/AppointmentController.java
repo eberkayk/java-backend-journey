@@ -25,6 +25,11 @@ public class AppointmentController {
         return service.findById(id);
     }
 
+    @GetMapping("/barbers/{id}/appointments")
+    List<Appointment> getBarbersAppointments(@PathVariable int id) {
+        return service.findByBarber(id);
+    }
+
     @PostMapping("/appointments")
     ResponseEntity<Appointment> postAppointment(@Valid @RequestBody CreateAppointmentRequest req) {
         Appointment appointment = service.create(req.customerName(), req.startTime(), req.barberId());

@@ -18,7 +18,7 @@ public class AppointmentService {
     }
 
     public List<Appointment> findAll() {
-        return repo.findAll();
+        return repo.findAllWithBarber();
     }
 
     public Appointment findById(int id) {
@@ -45,5 +45,12 @@ public class AppointmentService {
             throw new AppointmentNotFoundException(id);
         }
         repo.deleteById(id);
+    }
+
+    public List<Appointment> findByBarber(int barberId) {
+        if (barberRepo.findById(barberId).isEmpty()) {
+            throw new BarberNotFoundException(barberId);
+        }
+        return repo.findByBarberIdOrderByStartTime(barberId);
     }
 }

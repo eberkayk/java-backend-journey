@@ -12,7 +12,7 @@ public class BarberService {
         this.barberRepo = barberRepo;
     }
 
-    public List<Barber > findAll() {
+    public List<Barber> findAll() {
         return barberRepo.findAll();
     }
 
