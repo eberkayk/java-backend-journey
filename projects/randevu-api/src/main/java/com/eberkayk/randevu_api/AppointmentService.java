@@ -10,9 +10,11 @@ import java.util.Optional;
 @Service
 public class AppointmentService {
     private final AppointmentRepository repo;
+    private final BarberRepository barberRepo;
 
-    public AppointmentService(AppointmentRepository repo) {
+    public AppointmentService(AppointmentRepository repo, BarberRepository barberRepo) {
         this.repo = repo;
+        this.barberRepo = barberRepo;
     }
 
     public List<Appointment> findAll() {
@@ -27,11 +29,15 @@ public class AppointmentService {
         return appointment.get();
     }
 
-    public Appointment create(String customerName, LocalDateTime startTime) {
-        if (repo.existsByStartTime(startTime)) {
+    public Appointment create(String customerName, LocalDateTime startTime, int barberId) {
+        Optional<Barber> barber = barberRepo.findById(barberId);
+        if (barber.isEmpty()) {
+            throw new BarberNotFoundException(barberId);
+        }
+        if (repo.existsByBarberIdAndStartTime(barberId, startTime)) {
             throw new AppointmentConflictException(startTime);
         }
-        return repo.save(new Appointment(customerName, startTime));
+        return repo.save(new Appointment(customerName, startTime, barber.get()));
     }
 
     public void delete(int id) {

@@ -7,5 +7,5 @@ import java.util.List;
 import java.util.Optional;
 
 public interface AppointmentRepository extends JpaRepository<Appointment, Integer> {
-    boolean existsByStartTime(LocalDateTime startTime);
+    boolean existsByBarberIdAndStartTime(Integer barberId, LocalDateTime startTime);
 }

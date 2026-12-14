@@ -27,7 +27,7 @@ public class AppointmentController {
 
     @PostMapping("/appointments")
     ResponseEntity<Appointment> postAppointment(@Valid @RequestBody CreateAppointmentRequest req) {
-        Appointment appointment = service.create(req.customerName(), req.startTime());
+        Appointment appointment = service.create(req.customerName(), req.startTime(), req.barberId());
         return ResponseEntity.created(URI.create("/appointments/" + appointment.getId())).body(appointment);
     }
 

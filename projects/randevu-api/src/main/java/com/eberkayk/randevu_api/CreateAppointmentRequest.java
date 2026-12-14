@@ -6,5 +6,5 @@ import jakarta.validation.constraints.NotNull;
 
 import java.time.LocalDateTime;
 
-public record CreateAppointmentRequest(@NotBlank String customerName, @NotNull @Future LocalDateTime startTime) {
+public record CreateAppointmentRequest(@NotBlank String customerName, @NotNull @Future LocalDateTime startTime, @NotNull Integer barberId) {
 }

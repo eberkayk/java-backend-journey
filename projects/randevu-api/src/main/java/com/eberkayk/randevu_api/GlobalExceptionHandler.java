@@ -1,5 +1,6 @@
 package com.eberkayk.randevu_api;
 
+import org.hibernate.dialect.temptable.HANAGlobalTemporaryTableStrategy;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -24,5 +25,10 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(AppointmentConflictException.class)
     ResponseEntity<ErrorResponse> handleConflict(AppointmentConflictException e) {
         return ResponseEntity.status(HttpStatus.CONFLICT).body(new ErrorResponse(409, e.getMessage()));
+    }
+
+    @ExceptionHandler(BarberNotFoundException.class)
+    ResponseEntity<ErrorResponse> handleBarberNotFound(BarberNotFoundException e) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(new ErrorResponse(404, e.getMessage()));
     }
 }
