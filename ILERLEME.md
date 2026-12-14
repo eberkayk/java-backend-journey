@@ -434,6 +434,13 @@
 - Commit: evet
 - Enerji/motivasyon (1-5): 3
 
+### Gün 53 — 14.12.2026
+- Süre: 2 saat
+- Ne öğrendim (3 madde): N+1: liste 1 SQL + her farklı berber için 1 SQL daha (Hibernate aynı berberi bir istekte ikinci kez getirmiyor, N = farklı berber sayısı); EAGER/LAZY: @ManyToOne varsayılanı EAGER, LAZY N+1'i çözmüyor sadece erteliyor (JSON'a "hibernateLazyInitializer" alanı da çıktı); çözüm @Query JPQL "join fetch" → tek SQL, JPQL'de tablo/sütun değil sınıf/alan adı + derived query OrderByStartTime
+- Ne takıldı: Planda findAll'ın kendisini değiştirmek gerektiğini sandım (JpaRepository'den hazır geliyor, yeni @Query metodu eklenir); RND-6'yı berberi döndüren endpoint diye okudum (istenen berberin randevularıydı, repository'ye findByBarberIdOrderByStartTime gerekiyordu); LC 19'da baş düğüm silinince dummy'yi kullanmadığım için yanlış düğüm silindi / NPE
+- Commit: evet
+- Enerji/motivasyon (1-5): 3
+
 ### Gün X — tarih
 - Süre: _ saat
 - Ne öğrendim (3 madde):
