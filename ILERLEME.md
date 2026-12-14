@@ -427,12 +427,12 @@
 - Commit: evet
 - Enerji/motivasyon (1-5): 3
 
-### Gün X — tarih
-- Süre: _ saat
-- Ne öğrendim (3 madde):
-- Ne takıldı:
-- Commit: evet/hayır
-- Enerji/motivasyon (1-5):
+### Gün 52 — 14.12.2026
+- Süre: 2 saat
+- Ne öğrendim (3 madde): Berberi ayrı tabloya alıp randevuda sadece barber_id tutmak (1-N), foreign key olmayan berberi psql'den bile reddediyor; Java'da id değil nesne: @ManyToOne @JoinColumn(name="barber_id") Barber barber, berberi service barberRepo.findById(barberId) ile buluyor; aynı berber + aynı saat yasak → @Table(uniqueConstraints = ...) + existsByBarberIdAndStartTime
+- Ne takıldı: Planda CreateAppointmentRequest'e Barber nesnesi koydum (barberId sayı olmalıydı), berberi entity'nin bulacağını sandım (service buluyor); Barber'a @Entity yazmayı unuttum → uygulama açılmadı; ddl-auto=update dolu tabloya not null barber_id ekleyemedi, tabloyu silmek gerekti
+- Commit: evet
+- Enerji/motivasyon (1-5): 3
 
 ### Gün X — tarih
 - Süre: _ saat
