@@ -1,5 +1,7 @@
 package com.eberkayk.randevu_api;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 
@@ -11,7 +13,7 @@ public interface AppointmentRepository extends JpaRepository<Appointment, Intege
     boolean existsByBarberIdAndStartTime(Integer barberId, LocalDateTime startTime);
 
     @Query("select a from Appointment a join fetch a.barber")
-    List<Appointment> findAllWithBarber();
+    Page<Appointment> findAllWithBarber(Pageable pageable);
 
     List<Appointment> findByBarberIdOrderByStartTime(Integer barberId);
 }
