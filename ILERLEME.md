@@ -441,6 +441,13 @@
 - Commit: evet
 - Enerji/motivasyon (1-5): 3
 
+### Gün 54 — 15.12.2026
+- Süre: 2 saat
+- Ne öğrendim (3 madde): Pagination: SQL'de LIMIT/OFFSET (OFFSET = page × size, sayfa 0'dan başlıyor), eşit değerlerde sıra garanti olmadığı için ikinci sıralama (start_time, id); Spring'de Pageable (page/size/sort, URL'den doluyor, @PageableDefault ile varsayılan) ve Page<T> (content + totalElements/totalPages), sayfalı istek = join'li sayfa SQL + count (ilk sayfa dolmazsa count atlanıyor); properties: serialization-mode=via-dto (sade JSON, WARN yok) ve max-page-size=50 + SQL'de CASE WHEN
+- Ne takıldı: Planı yazarken hangi parçanın hangi katmana gittiğini hatırlamadım; service'te metodu çağırırken parametreye tipini de yazdım (findAllWithBarber(Pageable pageable)); controller'da varsayılan 5 ile üst sınır 50'yi karıştırdım, sort'a alan adı yerine sütun adı yazdım (start_time, tırnaksız), @PageableDefault'u parametrenin önü yerine metodun üstüne koydum
+- Commit: evet
+- Enerji/motivasyon (1-5): 3
+
 ### Gün X — tarih
 - Süre: _ saat
 - Ne öğrendim (3 madde):
