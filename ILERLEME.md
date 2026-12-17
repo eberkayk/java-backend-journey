@@ -20,6 +20,13 @@
 Şablon (her gün sonunda kopyala-doldur):
 
 ```
+### Gün 56 — 17.12.2026
+- Süre: 3 saat
+- Ne öğrendim (3 madde): Mockito ile service'i DB'siz test ettim (@Mock sahte repo, @InjectMocks service, when/thenReturn senaryo, not yoksa Optional.empty/false/null); verify ile "çağrıldı mı / never() hiç çağrılmadı mı" (void delete ve "saat doluysa kaydetme" böyle test edilir); kodu bozup testlerin yakaladığını gördüm + LC 328 tek/çift zincir (evenHead), SQL UPPER/LOWER/LEFT/SUBSTRING/||
+- Ne takıldı: when'in neyi test ettiğini ilk başta anlamadım (mock = service'e verilen girdi, test edilen service'in kararı); B2'de berber notunu unuttum (boş Optional → BarberNotFound) ve sınıfı exception nesnesiyle assertEquals yaptım; B1'de verify'ı yanlış repo'ya yazdım; kullanılmayan when'in UnnecessaryStubbingException verdiğini bilmiyordum
+- Commit: evet
+- Enerji/motivasyon (1-5): 2
+
 ### Gün 55 — 17.12.2026
 - Süre: 3 saat
 - Ne öğrendim (3 madde): Hafta 9 sınavı 86.75 (en iyi not): JPA ile iki tablolu API'yi (1-N, join fetch + sayfalama, 404/409/400) sıfırdan yazdım; save'den önce id null olur, o yüzden Integer; join fetch yazarı aynı sorguda yükleyip alanı doldurur, düz join doldurmaz + baştan k. / sondan k. düğüm, WHERE id % 2 = 1
