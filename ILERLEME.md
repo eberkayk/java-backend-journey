@@ -20,6 +20,13 @@
 Şablon (her gün sonunda kopyala-doldur):
 
 ```
+### Gün 55 — 17.12.2026
+- Süre: 3 saat
+- Ne öğrendim (3 madde): Hafta 9 sınavı 86.75 (en iyi not): JPA ile iki tablolu API'yi (1-N, join fetch + sayfalama, 404/409/400) sıfırdan yazdım; save'den önce id null olur, o yüzden Integer; join fetch yazarı aynı sorguda yükleyip alanı doldurur, düz join doldurmaz + baştan k. / sondan k. düğüm, WHERE id % 2 = 1
+- Ne takıldı: GlobalExceptionHandler'a @RestControllerAdvice'ı unuttum (6 kontrol 500/Spring 400 döndü, geçen hafta da tek annotation hatası); handler'ı olmayan hatalar 500 (sort=price, unique ihlali), psql'de olmayan yazar id'si FK yüzünden reddedilir; JPQL'i SQL'e çevirirken tablo yerine sınıf adı yazdım
+- Commit: evet
+- Enerji/motivasyon (1-5): 3
+
 ### Gün X — tarih
 - Süre: _ saat
 - Ne öğrendim (3 madde):
@@ -475,3 +482,4 @@
 | 6     | 16 – 22 Kas    | Tamam           | 60         | SQL'de okuma ve filtreler, JDBC detay|
 | 7     | 23 – 28 Kas    | Tamam           | 85         | en iyi sınav, sıfırdan kod yazabildim|
 | 8     | 30 Kas – 5 Ara | Tamam           | 83         | Spring API sıfırdan, 2 küçük hata    |
+| 9     | 7 – 17 Ara     | Tamam           | 86.75      | JPA API sıfırdan, yine 1 annotation  |
