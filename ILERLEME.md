@@ -20,6 +20,13 @@
 Şablon (her gün sonunda kopyala-doldur):
 
 ```
+### Gün 57 — 18.12.2026
+- Süre: 3 saat
+- Ne öğrendim (3 madde): @WebMvcTest ile sadece web katmanını (controller + advice + JSON + @Valid) açıp service'i @MockitoBean ile Spring'in içine sahte koydum (@Mock Spring'e koymaz); MockMvc ile sunucusuz istek: get/post/delete, contentType + content ile JSON gövde, status()/jsonPath("$.alan")/header() kontrolleri, thenThrow ile advice'ın 404/409'unu, verify(never()) + anyInt() ile 400'de service'in hiç çağrılmadığını test ettim; advice'ı ya da @Valid'i silince testlerin yakaladığını gördüm + LC 86 iki boş kutulu zincir (küçükler / diğerleri) birleştirme, SQL iç sorguyu FROM (...) t içinde kullanma
+- Ne takıldı: @Autowired'ı AutoWired, adresi /appointment yazdım; başarılı cevapta (200/204) $.status aradım (sadece hata cevabında var); isFound()'u 200 sandım (302); advice yokken 500 bekledim, testte ServletException çıktı (MockMvc'de Tomcat yok); senaryosuz mock'un null döndürdüğünü ve testte id'nin null olduğunu kaçırdım; LC 86'da x'i düğüm sandım, small/big'i boş kutular yerine head'den başlattım (time limit); SQL'de GROUP BY + MAX her satırı ayrı verdi, iç sorguyu SELECT'e koydum
+- Commit: evet
+- Enerji/motivasyon (1-5): 3
+
 ### Ek oturum: Flyway — 18.12.2026
 - Süre: 2 saat
 - Ne öğrendim (3 madde): Flyway = şema için git: db/migration/V1__init.sql (V + numara + __ + ad), açılışta flyway_schema_history defterine bakıp çalışmamış V'leri sırayla çalıştırır; V1'de önce barbers sonra appointments (FK barbers(id)'yi istiyor); dolu veritabanına baseline-on-migrate=true ile geçiş, ddl-auto=validate ile Hibernate tablo yapmaz sadece kontrol eder; yeni kolon = entity alanı + yeni V dosyası birlikte (V2 phone), çalışmış dosya değişirse checksum hatası → değişiklik için yeni V3
