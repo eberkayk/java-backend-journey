@@ -20,6 +20,13 @@
 Şablon (her gün sonunda kopyala-doldur):
 
 ```
+### Ek oturum: Flyway — 18.12.2026
+- Süre: 2 saat
+- Ne öğrendim (3 madde): Flyway = şema için git: db/migration/V1__init.sql (V + numara + __ + ad), açılışta flyway_schema_history defterine bakıp çalışmamış V'leri sırayla çalıştırır; V1'de önce barbers sonra appointments (FK barbers(id)'yi istiyor); dolu veritabanına baseline-on-migrate=true ile geçiş, ddl-auto=validate ile Hibernate tablo yapmaz sadece kontrol eder; yeni kolon = entity alanı + yeni V dosyası birlikte (V2 phone), çalışmış dosya değişirse checksum hatası → değişiklik için yeni V3
+- Ne takıldı: psql'de sorguyu tırnaksız argüman olarak verdim (psql -c "..." gerekiyordu); sadece entity'ye alan eklenince validate'in "missing column [phone]" ile uygulamayı açmadığını gördüm; kolon tipi değiştirmede TYPE kelimesini bilmedim (ALTER COLUMN phone TYPE VARCHAR(30))
+- Commit: evet
+- Enerji/motivasyon (1-5): 3
+
 ### Gün 56 — 17.12.2026
 - Süre: 3 saat
 - Ne öğrendim (3 madde): Mockito ile service'i DB'siz test ettim (@Mock sahte repo, @InjectMocks service, when/thenReturn senaryo, not yoksa Optional.empty/false/null); verify ile "çağrıldı mı / never() hiç çağrılmadı mı" (void delete ve "saat doluysa kaydetme" böyle test edilir); kodu bozup testlerin yakaladığını gördüm + LC 328 tek/çift zincir (evenHead), SQL UPPER/LOWER/LEFT/SUBSTRING/||
