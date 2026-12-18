@@ -10,6 +10,7 @@ public class Barber {
     private Integer id;
     @Column (nullable = false)
     private String name;
+    private String phone;
 
     protected Barber() {};
 
