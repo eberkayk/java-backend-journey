@@ -20,6 +20,13 @@
 Şablon (her gün sonunda kopyala-doldur):
 
 ```
+### Ek oturum: N-N — 18.12.2026
+- Süre: 2 saat
+- Ne öğrendim (3 madde): N-N'de iki taraf da "çok" olduğu için kolon hiçbir tabloya sığmaz → ara tablo barber_services (sadece 2 FK, PRIMARY KEY (barber_id, service_id) ile aynı eşleşme iki kez olmaz); V3 (services + barber_services) ve V4 (INSERT ile başlangıç verisi) migration'larını kendim yazdım, @ManyToMany + @JoinTable ile Barber'a Set<ServiceItem> bağladım (tek yönlü, Service adı @Service ile çakıştığı için ServiceItem); PUT /barbers/{id}/services/{sid} → 204 (idempotent, ikinci atama da 204), GET liste, berber/hizmet yoksa 404; GET /barbers'ta N+1'i gördüm (1 liste sorgusu + her berber için 1 sorgu, LAZY koleksiyon → 100 berberde 101 sorgu)
+- Ne takıldı: barber_services kolonlarında tipi (integer) yazmayı unuttum, ikili için UNIQUE yazdım (satırın kimliği olduğu için PRIMARY KEY olmalı); INSERT'te kolon listesini yazmayınca değerin id'ye gideceğini bilmedim (INSERT INTO services (name) ...); psql'de "ı" harfi WIN1252 hatası verdi (PGCLIENTENCODING=UTF8); ServiceItem'da id'yi int yaptım (Integer tercih edilir); plan aşamasını geç saat yüzünden atladım
+- Commit: evet
+- Enerji/motivasyon (1-5): 3
+
 ### Gün 57 — 18.12.2026
 - Süre: 3 saat
 - Ne öğrendim (3 madde): @WebMvcTest ile sadece web katmanını (controller + advice + JSON + @Valid) açıp service'i @MockitoBean ile Spring'in içine sahte koydum (@Mock Spring'e koymaz); MockMvc ile sunucusuz istek: get/post/delete, contentType + content ile JSON gövde, status()/jsonPath("$.alan")/header() kontrolleri, thenThrow ile advice'ın 404/409'unu, verify(never()) + anyInt() ile 400'de service'in hiç çağrılmadığını test ettim; advice'ı ya da @Valid'i silince testlerin yakaladığını gördüm + LC 86 iki boş kutulu zincir (küçükler / diğerleri) birleştirme, SQL iç sorguyu FROM (...) t içinde kullanma
