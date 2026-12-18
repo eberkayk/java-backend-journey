@@ -31,4 +31,9 @@ public class GlobalExceptionHandler {
     ResponseEntity<ErrorResponse> handleBarberNotFound(BarberNotFoundException e) {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(new ErrorResponse(404, e.getMessage()));
     }
+
+    @ExceptionHandler(ServiceNotFoundException.class)
+    ResponseEntity<ErrorResponse> handleServiceNotFound(ServiceNotFoundException e) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(new ErrorResponse(404, e.getMessage()));
+    }
 }

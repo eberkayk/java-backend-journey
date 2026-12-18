@@ -6,6 +6,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.net.URI;
 import java.util.List;
+import java.util.Set;
 
 @RestController
 public class BarberController {
@@ -24,5 +25,16 @@ public class BarberController {
     ResponseEntity<Barber> postBarber(@Valid @RequestBody CreateBarberRequest req) {
         Barber barber = barberService.create(req.name());
         return ResponseEntity.created(URI.create("/barbers/" + barber.getId())).body(barber);
+    }
+
+    @PutMapping("/barbers/{barberId}/services/{serviceId}")
+    ResponseEntity<Barber> putBarberWithService(@PathVariable int barberId, @PathVariable int serviceId) {
+        barberService.addService(barberId, serviceId);
+        return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/barbers/{barberId}/services")
+    Set<ServiceItem> getBarberServices(@PathVariable int barberId) {
+        return barberService.getServices(barberId);
     }
 }
