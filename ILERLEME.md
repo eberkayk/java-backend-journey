@@ -20,6 +20,13 @@
 Şablon (her gün sonunda kopyala-doldur):
 
 ```
+### Gün 59 — 19.12.2026
+- Süre: 3 saat
+- Ne öğrendim (3 madde): Kimlik doğrulama (sen kimsin?) / yetkilendirme (iznin var mı?) farkı, 401 = tanımıyorum, 403 = tanıyorum ama izin yok, anonim istek önce hep 401 alıyor; Spring Security filtreleri controller'dan önce çalışıyor, reddedilen istek controller'a ve advice'a ulaşmıyor (gövde boş), HTTP Basic = her istekte Base64 (şifreleme değil); SecurityFilterChain'de kurallar yukarıdan aşağı, ilk eşleşen kazanır (sıra hatasında Spring uyarmıyor), csrf kapalı + STATELESS, şifreler BCrypt ile tuzlu hash (kontrolü matches yapıyor), testte @Import(SecurityConfig.class) + @WithMockUser + LC 2 dummy + cur ile liste kurma, SQL GROUP BY + ORDER BY DESC + LIMIT 1
+- Ne takıldı: Yeni konuda ticket planı yapamadım (plan hazır verilmeliydi); UserDetailsService bean'i yokken "generated password" çıktığını bilmiyordum; BCrypt'te matches'ın aynı tuzla tekrar hash'lediğini bilmeden false dedim; anonim istekte 401 yerine 403 bekledim (C2, C5); LC 2'de yeni düğümü nasıl oluşturup listeye ekleyeceğimi (dummy + cur) bilmiyordum
+- Commit: evet
+- Enerji/motivasyon (1-5): 3
+
 ### Gün 58 — 19.12.2026
 - Süre: 3 saat
 - Ne öğrendim (3 madde): @DataJpaTest ile sadece veri katmanını (entity + repository + DB + Flyway) açıp repository'yi gerçek PostgreSQL'de test ettim; H2 yerine @AutoConfigureTestDatabase(replace = NONE), ayrı randevu_test veritabanı ve @ActiveProfiles("test") + application-test.properties ile sadece URL'yi değiştirdim (eski veriler sayıları bozmasın); her test sonunda rollback olduğu için tablolar boş kalıyor, Flyway ise boş DB'yi V1'den V4'e sıfırdan kurdu (ikinci çalıştırmada "up to date"); exists / OrderBy sıralama / UNIQUE ihlali → DataIntegrityViolationException / seed sayısı / N-N'in barber_services'e yazıldığını test ettim; em.flush() + em.clear() olmadan findById veritabanına değil hafızaya bakıyor (clear'sız test yeşil ama SELECT yok); metot adını Desc yapınca sadece repository testi yakaladı + LC 24 dummy + prev/first/second ile 3 bağlantı (second.next en son), SQL NOT IN içinde alt sorgu
