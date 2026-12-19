@@ -13,7 +13,7 @@ public class ServiceItem {
 
     protected ServiceItem(){}
 
-    public int getId() {
+    public Integer getId() {
         return id;
     }
 

@@ -28,7 +28,7 @@ public class BarberController {
     }
 
     @PutMapping("/barbers/{barberId}/services/{serviceId}")
-    ResponseEntity<Barber> putBarberWithService(@PathVariable int barberId, @PathVariable int serviceId) {
+    ResponseEntity<Void> putBarberWithService(@PathVariable int barberId, @PathVariable int serviceId) {
         barberService.addService(barberId, serviceId);
         return ResponseEntity.noContent().build();
     }
