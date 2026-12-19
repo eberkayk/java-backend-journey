@@ -20,6 +20,13 @@
 Şablon (her gün sonunda kopyala-doldur):
 
 ```
+### Gün 58 — 19.12.2026
+- Süre: 3 saat
+- Ne öğrendim (3 madde): @DataJpaTest ile sadece veri katmanını (entity + repository + DB + Flyway) açıp repository'yi gerçek PostgreSQL'de test ettim; H2 yerine @AutoConfigureTestDatabase(replace = NONE), ayrı randevu_test veritabanı ve @ActiveProfiles("test") + application-test.properties ile sadece URL'yi değiştirdim (eski veriler sayıları bozmasın); her test sonunda rollback olduğu için tablolar boş kalıyor, Flyway ise boş DB'yi V1'den V4'e sıfırdan kurdu (ikinci çalıştırmada "up to date"); exists / OrderBy sıralama / UNIQUE ihlali → DataIntegrityViolationException / seed sayısı / N-N'in barber_services'e yazıldığını test ettim; em.flush() + em.clear() olmadan findById veritabanına değil hafızaya bakıyor (clear'sız test yeşil ama SELECT yok); metot adını Desc yapınca sadece repository testi yakaladı + LC 24 dummy + prev/first/second ile 3 bağlantı (second.next en son), SQL NOT IN içinde alt sorgu
+- Ne takıldı: B2'de liste boyutu kontrolünü unuttum (başka berberin randevusu karışsa yakalanmazdı); B5'te yeniden okumadan assert'leri eski nesneye (b) yazdım, clear'sız testin yeşil kalmasının sebebini tahmin edemedim; LC 24'te prev'i ilerletmedim ve döngü koşulunu hiç değişmeyen cur'a bağladım (time limit); SQL 607'de RED'in id'sini 1 diye sabit yazmaya ve Orders ile gruplamaya kalktım (hiç satışı olmayanlar kaybolurdu)
+- Commit: evet
+- Enerji/motivasyon (1-5): 3
+
 ### Ek oturum: N-N — 18.12.2026
 - Süre: 2 saat
 - Ne öğrendim (3 madde): N-N'de iki taraf da "çok" olduğu için kolon hiçbir tabloya sığmaz → ara tablo barber_services (sadece 2 FK, PRIMARY KEY (barber_id, service_id) ile aynı eşleşme iki kez olmaz); V3 (services + barber_services) ve V4 (INSERT ile başlangıç verisi) migration'larını kendim yazdım, @ManyToMany + @JoinTable ile Barber'a Set<ServiceItem> bağladım (tek yönlü, Service adı @Service ile çakıştığı için ServiceItem); PUT /barbers/{id}/services/{sid} → 204 (idempotent, ikinci atama da 204), GET liste, berber/hizmet yoksa 404; GET /barbers'ta N+1'i gördüm (1 liste sorgusu + her berber için 1 sorgu, LAZY koleksiyon → 100 berberde 101 sorgu)
