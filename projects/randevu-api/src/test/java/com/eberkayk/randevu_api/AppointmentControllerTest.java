@@ -22,6 +22,7 @@ public class AppointmentControllerTest {
 
     @Autowired MockMvc mvc;
     @MockitoBean AppointmentService service;
+    @MockitoBean AppUserRepository userRepo;
 
     LocalDateTime t = LocalDateTime.of(2030, 1, 1, 10, 0);
 
