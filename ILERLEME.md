@@ -20,6 +20,13 @@
 Şablon (her gün sonunda kopyala-doldur):
 
 ```
+### Gün 60 — 20.12.2026
+- Süre: 3 saat
+- Ne öğrendim (3 madde): Kullanıcıları koddan users tablosuna taşıdım (Flyway V5, BCrypt hash'li seed, AppUser entity + findByUsername, UserDetailsService'i lambda ile tablodan besledim; User = Spring'in sınıfı, user = PostgreSQL ayrılmış kelime); JWT = header.payload.signature, ilk iki parça Base64 ve herkes okuyabiliyor (payload'a şifre konmaz), imza gizli anahtarla (JWT_SECRET ortam değişkeni, en az 32 bayt) atılıyor, payload değişirse imza tutmuyor → 401; POST /auth/login: AuthenticationManager (DaoAuthenticationProvider + BCrypt) → TokenService (sub/iat/exp/roles) → token, yanlış şifre ve olmayan kullanıcı aynı 401 mesajını alıyor (BadCredentialsException controller içinde fırladığı için advice yakalıyor), bileti oauth2ResourceServer + JwtAuthenticationConverter (roles alanı) kontrol ediyor; @WebMvcTest repository yüklemediği için SecurityConfig'in ihtiyacı olan AppUserRepository'yi @MockitoBean ile verdim + LC 1669 önce iki düğümü bul sonra bağla, SQL JOIN + GROUP BY + HAVING SUM
+- Ne takıldı: Sahte rollü bilette 403 bekledim (imza tutmayınca bilet yok sayılıyor → 401); bozuk biletle herkese açık GET'in 200 döneceğini sandım (filtre kurallardan önce reddediyor → 401); D2'de eksik bean için ne ekleyeceğimi ilk anda bulamadım, AuthControllerTest'i atladım (test konularından sıkıldım); LC 1669'da while (cur2 != null) ile null'a düştüm, cur3'ü bağlantıyı değiştirdikten sonra aradım ve bir düğüm geride kaldım
+- Commit: evet
+- Enerji/motivasyon (1-5): 2
+
 ### Gün 59 — 19.12.2026
 - Süre: 3 saat
 - Ne öğrendim (3 madde): Kimlik doğrulama (sen kimsin?) / yetkilendirme (iznin var mı?) farkı, 401 = tanımıyorum, 403 = tanıyorum ama izin yok, anonim istek önce hep 401 alıyor; Spring Security filtreleri controller'dan önce çalışıyor, reddedilen istek controller'a ve advice'a ulaşmıyor (gövde boş), HTTP Basic = her istekte Base64 (şifreleme değil); SecurityFilterChain'de kurallar yukarıdan aşağı, ilk eşleşen kazanır (sıra hatasında Spring uyarmıyor), csrf kapalı + STATELESS, şifreler BCrypt ile tuzlu hash (kontrolü matches yapıyor), testte @Import(SecurityConfig.class) + @WithMockUser + LC 2 dummy + cur ile liste kurma, SQL GROUP BY + ORDER BY DESC + LIMIT 1
