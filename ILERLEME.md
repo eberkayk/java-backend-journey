@@ -20,6 +20,13 @@
 Şablon (her gün sonunda kopyala-doldur):
 
 ```
+### Gün 61 — 20.12.2026
+- Süre: _ saat
+- Ne öğrendim (3 madde): Hafta 10 sınavı 79.75 (B tahmin bölümü 34/35): status tahminleri, kural sırası, Flyway checksum / validate, N-N PK + FK hataları oturmuş; güvenlik kararını controller değil filtre veriyor, kural yazılmamış istek anyRequest().authenticated()'a düşer ve giriş yapan herkese açık olur; BCrypt geri çözülmez, gelen şifre aynı tuzla tekrar hash'lenip kıyaslanır; JWT'de DB'ye bakılmadığı için silinen kullanıcının token'ı süresi dolana kadar çalışır
+- Ne takıldı: C4 service metodunu kuramadım (404 kontrolleri, ServiceItem'ı bulup eklemek, save); migration'da tablo adını appointment yazdım (appointments); token yokken 403 dedim (401); en hızlı testi D sandım (M)
+- Commit: evet
+- Enerji/motivasyon (1-5): _
+
 ### Gün 60 — 20.12.2026
 - Süre: 3 saat
 - Ne öğrendim (3 madde): Kullanıcıları koddan users tablosuna taşıdım (Flyway V5, BCrypt hash'li seed, AppUser entity + findByUsername, UserDetailsService'i lambda ile tablodan besledim; User = Spring'in sınıfı, user = PostgreSQL ayrılmış kelime); JWT = header.payload.signature, ilk iki parça Base64 ve herkes okuyabiliyor (payload'a şifre konmaz), imza gizli anahtarla (JWT_SECRET ortam değişkeni, en az 32 bayt) atılıyor, payload değişirse imza tutmuyor → 401; POST /auth/login: AuthenticationManager (DaoAuthenticationProvider + BCrypt) → TokenService (sub/iat/exp/roles) → token, yanlış şifre ve olmayan kullanıcı aynı 401 mesajını alıyor (BadCredentialsException controller içinde fırladığı için advice yakalıyor), bileti oauth2ResourceServer + JwtAuthenticationConverter (roles alanı) kontrol ediyor; @WebMvcTest repository yüklemediği için SecurityConfig'in ihtiyacı olan AppUserRepository'yi @MockitoBean ile verdim + LC 1669 önce iki düğümü bul sonra bağla, SQL JOIN + GROUP BY + HAVING SUM
@@ -532,3 +539,4 @@
 | 7     | 23 – 28 Kas    | Tamam           | 85         | en iyi sınav, sıfırdan kod yazabildim|
 | 8     | 30 Kas – 5 Ara | Tamam           | 83         | Spring API sıfırdan, 2 küçük hata    |
 | 9     | 7 – 17 Ara     | Tamam           | 86.75      | JPA API sıfırdan, yine 1 annotation  |
+| 10    | 17 – 20 Ara    | Tamam           | 79.75      | tahmin çok iyi, service metodu eksik |
