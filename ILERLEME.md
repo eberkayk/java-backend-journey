@@ -20,12 +20,19 @@
 Şablon (her gün sonunda kopyala-doldur):
 
 ```
-### Gün 61 — 20.12.2026
+### Gün 62 — 21.12.2026
 - Süre: _ saat
+- Ne öğrendim (3 madde): Docker kurdum; image = kalıp (class), container = çalışan kopya (nesne), container silinince image ve volume kalır, aynı volume ile kurulan yeni container'da veri geri gelir (Flyway "up to date", 0 migration); -p 5433:5432 = benim 5433'üm container'ın 5432'si, aynı dış port iki kez açılamaz ("port is already allocated"); randevu-api'yi ${DB_URL:...} ile container'daki Postgres'e bağladım, boş DB'de Flyway V1–V5'i kurdu; ilk ağaç problemi LC 104: çocuklara sor, büyüğünü al, 1 ekle, null'da 0
+- Ne takıldı: DB kapalıyken 200 geleceğini sandım, 30 sn bekleyip 401 geldi (hata /error'a yönlendi, /error'a kural yoktu → anyRequest().authenticated()) → /error'u permitAll yaptım, artık 500; ${DB_URL:varsayılan}'ı DB çökünce devreye giren yedek sandım (sadece açılışta, değişken yoksa kullanılır); ağaçta derinlik ile yüksekliği karıştırdım, ilk denemede özyinelemeyi anlamadım, 20'nin örneğini adım adım izleyince oturdu; SQL 1141'de user_id yerine tarihi saydım, user_id'ye göre grupladım, tarih filtresini HAVING'e yazdım, 30 günü 31 aldım
+- Commit: evet
+- Enerji/motivasyon (1-5): _
+
+### Gün 61 — 20.12.2026
+- Süre: 2 saat
 - Ne öğrendim (3 madde): Hafta 10 sınavı 79.75 (B tahmin bölümü 34/35): status tahminleri, kural sırası, Flyway checksum / validate, N-N PK + FK hataları oturmuş; güvenlik kararını controller değil filtre veriyor, kural yazılmamış istek anyRequest().authenticated()'a düşer ve giriş yapan herkese açık olur; BCrypt geri çözülmez, gelen şifre aynı tuzla tekrar hash'lenip kıyaslanır; JWT'de DB'ye bakılmadığı için silinen kullanıcının token'ı süresi dolana kadar çalışır
 - Ne takıldı: C4 service metodunu kuramadım (404 kontrolleri, ServiceItem'ı bulup eklemek, save); migration'da tablo adını appointment yazdım (appointments); token yokken 403 dedim (401); en hızlı testi D sandım (M)
 - Commit: evet
-- Enerji/motivasyon (1-5): _
+- Enerji/motivasyon (1-5): 3
 
 ### Gün 60 — 20.12.2026
 - Süre: 3 saat
