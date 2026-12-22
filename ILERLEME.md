@@ -20,6 +20,13 @@
 Şablon (her gün sonunda kopyala-doldur):
 
 ```
+### Gün 63 — 22.12.2026
+- Süre: 3 saat
+- Ne öğrendim (3 madde): Dockerfile = paketin içine ne konacağı, image = paket, container = çalışan hali; randevu-api'nin image'ını kendim yaptım (iki bölümlü Dockerfile: jdk ile jar üretilir, jre ile çalıştırılır); container içinde localhost = container'ın kendisi, bu yüzden "Connection to localhost:5432 refused" aldım, veritabanı adresi servis adıyla yazılıyor (db:5432); compose.yaml ile uygulama + Postgres tek komutla açılıyor (docker compose up -d), down veriyi silmiyor (Flyway "up to date"), healthcheck + depends_on ile db healthy olmadan app başlamıyor + LC 226: her düğümde sol ile sağı değiştir, aynı işi çocuklar için çağır
+- Ne takıldı: Dockerfile'ı bir kerede görünce image/container/build/run kavramları karıştı, tek satırdan başlayıp ekleyerek gidince oturdu; kütüphanelerin docker run'da indiğini sandım (build'de iniyor); down + up sonrası Flyway'in neden "up to date" dediğini bilemedim (volume silinmiyor); SQL 1045'te COUNT koşulunu yine WHERE'e yazdım (HAVING olmalıydı)
+- Commit: evet
+- Enerji/motivasyon (1-5): 3
+
 ### Gün 62 — 21.12.2026
 - Süre: _ saat
 - Ne öğrendim (3 madde): Docker kurdum; image = kalıp (class), container = çalışan kopya (nesne), container silinince image ve volume kalır, aynı volume ile kurulan yeni container'da veri geri gelir (Flyway "up to date", 0 migration); -p 5433:5432 = benim 5433'üm container'ın 5432'si, aynı dış port iki kez açılamaz ("port is already allocated"); randevu-api'yi ${DB_URL:...} ile container'daki Postgres'e bağladım, boş DB'de Flyway V1–V5'i kurdu; ilk ağaç problemi LC 104: çocuklara sor, büyüğünü al, 1 ekle, null'da 0
