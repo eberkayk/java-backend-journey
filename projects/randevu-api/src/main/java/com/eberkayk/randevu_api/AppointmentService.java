@@ -1,5 +1,7 @@
 package com.eberkayk.randevu_api;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -13,6 +15,7 @@ import java.util.Optional;
 public class AppointmentService {
     private final AppointmentRepository repo;
     private final BarberRepository barberRepo;
+    private static final Logger log = LoggerFactory.getLogger(AppointmentService.class);
 
     public AppointmentService(AppointmentRepository repo, BarberRepository barberRepo) {
         this.repo = repo;
@@ -32,14 +35,18 @@ public class AppointmentService {
     }
 
     public Appointment create(String customerName, LocalDateTime startTime, int barberId) {
+        log.debug("Create appointment: barberId={}, startTime={}", barberId, startTime);
         Optional<Barber> barber = barberRepo.findById(barberId);
         if (barber.isEmpty()) {
             throw new BarberNotFoundException(barberId);
         }
         if (repo.existsByBarberIdAndStartTime(barberId, startTime)) {
+            log.warn("Time slot is already taken: barberId={}, startTime={}", barberId, startTime);
             throw new AppointmentConflictException(startTime);
         }
-        return repo.save(new Appointment(customerName, startTime, barber.get()));
+        Appointment appointment = repo.save(new Appointment(customerName, startTime, barber.get()));
+        log.info("Appointment created: barberId={}, startTime={}", barberId, startTime);
+        return appointment;
     }
 
     public void delete(int id) {
