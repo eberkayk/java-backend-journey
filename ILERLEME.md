@@ -20,6 +20,13 @@
 Şablon (her gün sonunda kopyala-doldur):
 
 ```
+### Gün 64 — 24.12.2026
+- Süre: 3 saat
+- Ne öğrendim (3 madde): Logging: Logger ile INFO/WARN/DEBUG satırı yazmak, {} yerine değer gelmesi, varsayılan seviye INFO olduğu için DEBUG yazılmaması ve logging.level.<paket>=DEBUG ile açılması (şifre ve token log'a yazılmaz); Testcontainers: test başlarken Docker'da boş Postgres açılıyor, Flyway V1–V5 tabloları ve 3 hizmeti kuruyor, @ServiceConnection rastgele portlu adresi Spring'e veriyor (BarberRepositoryTest artık bilgisayarımdaki veritabanına bağlı değil); LC 100: iki ağacı aynı anda gezmek + SQL 1070: (product_id, year) IN (alt sorgu)
+- Ne takıldı: DEBUG satırını Git Bash'te aradım, log IntelliJ konsoluna yazılıyor; container boş açılınca testin geçmeyeceğini sandım (Flyway V4 hizmetleri ekliyor); container içindeki localhost'u yine bilgisayarım sandım ve --build'i hatırlayamadım; LC 100'de çocuklardan dönen cevabı kullanmadan return true yazdım; SQL 1070'te gereksiz HAVING yazdım ve ilk yıldaki ikinci satışı atladım
+- Commit: evet
+- Enerji/motivasyon (1-5): 3
+
 ### Gün 63 — 22.12.2026
 - Süre: 3 saat
 - Ne öğrendim (3 madde): Dockerfile = paketin içine ne konacağı, image = paket, container = çalışan hali; randevu-api'nin image'ını kendim yaptım (iki bölümlü Dockerfile: jdk ile jar üretilir, jre ile çalıştırılır); container içinde localhost = container'ın kendisi, bu yüzden "Connection to localhost:5432 refused" aldım, veritabanı adresi servis adıyla yazılıyor (db:5432); compose.yaml ile uygulama + Postgres tek komutla açılıyor (docker compose up -d), down veriyi silmiyor (Flyway "up to date"), healthcheck + depends_on ile db healthy olmadan app başlamıyor + LC 226: her düğümde sol ile sağı değiştir, aynı işi çocuklar için çağır
@@ -28,11 +35,11 @@
 - Enerji/motivasyon (1-5): 3
 
 ### Gün 62 — 21.12.2026
-- Süre: _ saat
+- Süre: 3 saat
 - Ne öğrendim (3 madde): Docker kurdum; image = kalıp (class), container = çalışan kopya (nesne), container silinince image ve volume kalır, aynı volume ile kurulan yeni container'da veri geri gelir (Flyway "up to date", 0 migration); -p 5433:5432 = benim 5433'üm container'ın 5432'si, aynı dış port iki kez açılamaz ("port is already allocated"); randevu-api'yi ${DB_URL:...} ile container'daki Postgres'e bağladım, boş DB'de Flyway V1–V5'i kurdu; ilk ağaç problemi LC 104: çocuklara sor, büyüğünü al, 1 ekle, null'da 0
 - Ne takıldı: DB kapalıyken 200 geleceğini sandım, 30 sn bekleyip 401 geldi (hata /error'a yönlendi, /error'a kural yoktu → anyRequest().authenticated()) → /error'u permitAll yaptım, artık 500; ${DB_URL:varsayılan}'ı DB çökünce devreye giren yedek sandım (sadece açılışta, değişken yoksa kullanılır); ağaçta derinlik ile yüksekliği karıştırdım, ilk denemede özyinelemeyi anlamadım, 20'nin örneğini adım adım izleyince oturdu; SQL 1141'de user_id yerine tarihi saydım, user_id'ye göre grupladım, tarih filtresini HAVING'e yazdım, 30 günü 31 aldım
 - Commit: evet
-- Enerji/motivasyon (1-5): _
+- Enerji/motivasyon (1-5): 3
 
 ### Gün 61 — 20.12.2026
 - Süre: 2 saat
