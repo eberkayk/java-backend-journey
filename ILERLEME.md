@@ -20,6 +20,13 @@
 Şablon (her gün sonunda kopyala-doldur):
 
 ```
+### Gün 65 — 24.12.2026
+- Süre: 3 saat
+- Ne öğrendim (3 madde): Swagger UI: springdoc controller'ları okuyup /v3/api-docs JSON'unu ve tıklanabilir sayfayı üretiyor, Authorize ile token girince korumalı endpoint'ler de denenebiliyor; bütün DB testleri Testcontainers'ta, sadece Docker gerekiyor; GitHub Actions: her push'ta testler temiz makinede çalışıyor, gevşetilen DELETE kuralını testler yakaladı (403 yerine 204)
+- Ne takıldı: LC 101'de her yarıyı kendi içinde kontrol ettim, iki düğüm alan isMirror gerekiyordu; SQL 1789'da gruplamadan önce WHERE ile Y satırlarını eledim, COUNT yanlış çıktı
+- Commit: evet
+- Enerji/motivasyon (1-5): 3
+
 ### Gün 64 — 24.12.2026
 - Süre: 3 saat
 - Ne öğrendim (3 madde): Logging: Logger ile INFO/WARN/DEBUG satırı yazmak, {} yerine değer gelmesi, varsayılan seviye INFO olduğu için DEBUG yazılmaması ve logging.level.<paket>=DEBUG ile açılması (şifre ve token log'a yazılmaz); Testcontainers: test başlarken Docker'da boş Postgres açılıyor, Flyway V1–V5 tabloları ve 3 hizmeti kuruyor, @ServiceConnection rastgele portlu adresi Spring'e veriyor (BarberRepositoryTest artık bilgisayarımdaki veritabanına bağlı değil); LC 100: iki ağacı aynı anda gezmek + SQL 1070: (product_id, year) IN (alt sorgu)

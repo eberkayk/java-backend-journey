@@ -197,7 +197,7 @@ Gerçek şifre ci.yml'e YAZILMAZ -> GitHub Secrets
 
 ## Gün Sonu
 
-- [ ] S1–S3 ve A–D bitti
-- [ ] E1, E2 Accepted
-- [ ] Commit + push, son CI çalışması yeşil
-- [ ] ILERLEME.md Gün 65
+- [x] S1–S3 ve A–D bitti
+- [x] E1, E2 Accepted
+- [x] Commit + push, son CI çalışması yeşil
+- [x] ILERLEME.md Gün 65
