@@ -12,3 +12,5 @@ jobs:
           java-version: 25
       - run: sh ./mvnw test
         working-directory: projects/randevu-api
+        env:
+          JWT_SECRET: only-for-ci-tests-not-a-reveal-secret-123
