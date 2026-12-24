@@ -45,7 +45,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/appointments/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/barbers/**").permitAll()
                         .requestMatchers(HttpMethod.POST, "/appointments").hasAnyRole("USER", "ADMIN")
-                        .requestMatchers(HttpMethod.DELETE, "/appointments/*").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.DELETE, "/appointments/*").hasAnyRole("USER", "ADMIN")
                         .requestMatchers("/barbers/**").hasRole("ADMIN")
                         .anyRequest().authenticated())                                          // (6)
                 .oauth2ResourceServer(o -> o.jwt(Customizer.withDefaults()));                                      // (7)
