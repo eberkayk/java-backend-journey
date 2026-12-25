@@ -24,6 +24,7 @@
 
 ## Projeler
 
-| Proje                                        | Hafta | Ne                                          |
-| -------------------------------------------- | ----- | ------------------------------------------- |
-| [Expense Tracker](projects/expense-tracker/) | 1–4   | Konsol gider takip (Maven, CSV, Stream API) |
+| Proje                                        | Hafta | Ne                                                                         |
+| -------------------------------------------- | ----- | -------------------------------------------------------------------------- |
+| [Expense Tracker](projects/expense-tracker/) | 1–4   | Konsol gider takip (Maven, CSV, Stream API)                                |
+| [Randevu API](projects/randevu-api/)         | 8–11  | Berber randevu REST API (Spring Boot, JWT, PostgreSQL, Docker, canlı demo) |
