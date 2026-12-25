@@ -188,8 +188,8 @@ Sıra: push -> CI yeşil -> deploy
 
 ## Gün Sonu
 
-- [ ] S1–S3 ve A–D bitti, canlı link açılıyor
-- [ ] README + kök README satırı
-- [ ] F1, F2 Accepted
-- [ ] Commit + push, CI yeşil
-- [ ] ILERLEME.md Gün 66
+- [x] S1–S3 ve A–D bitti, canlı link açılıyor
+- [x] README + kök README satırı
+- [x] F1, F2 Accepted
+- [x] Commit + push, CI yeşil
+- [x] ILERLEME.md Gün 66

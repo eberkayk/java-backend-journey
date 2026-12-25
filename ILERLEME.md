@@ -20,6 +20,13 @@
 Şablon (her gün sonunda kopyala-doldur):
 
 ```
+### Gün 66 — 25.12.2026
+- Süre: 3 saat
+- Ne öğrendim (3 madde): Deploy: randevu-api Render'da (Docker), veritabanı Neon'da, aynı kod farklı ortam değişkenleriyle çalışıyor (DB_URL, DB_USERNAME, DB_PASSWORD, JWT_SECRET, PORT), boş veritabanını Flyway V1–V5 kurdu; canlıda bilinen admin şifresini V5'e dokunmadan UPDATE + pgcrypto ile değiştirdim (eski 401, yeni 200) ve deploy'u CI yeşil olma şartına bağladım; LC 112: her düğüm kendi değerini çıkarıp kalanı çocuklarına soruyor + SQL 1731: aynı tabloyu iki kez JOIN'lemek
+- Ne takıldı: Neon'un connection string'inden DB_URL, kullanıcı ve şifreyi ayırmak; 500 ile "bağlanılamadı"yı karıştırdım (500'de cevap veren bir sunucu var); SQL 1731'de yönetici ile bağlı kişinin rollerini ters kurdum, ROUND'u AVG'nin içine yazdım
+- Commit: evet
+- Enerji/motivasyon (1-5): 3
+
 ### Gün 65 — 24.12.2026
 - Süre: 3 saat
 - Ne öğrendim (3 madde): Swagger UI: springdoc controller'ları okuyup /v3/api-docs JSON'unu ve tıklanabilir sayfayı üretiyor, Authorize ile token girince korumalı endpoint'ler de denenebiliyor; bütün DB testleri Testcontainers'ta, sadece Docker gerekiyor; GitHub Actions: her push'ta testler temiz makinede çalışıyor, gevşetilen DELETE kuralını testler yakaladı (403 yerine 204)
