@@ -20,6 +20,13 @@
 Şablon (her gün sonunda kopyala-doldur):
 
 ```
+### Gün 67 — 26.12.2026
+- Süre: 1 saat
+- Ne öğrendim (3 madde): Hafta 11 sınavı 68.5: compose down / down -v / --build farkı ve Flyway sonuçları oturmuş; değiştirilmiş V5 CI'da yeşil olur (boş DB) ama canlıda açılmaz; kural yazılmamış PUT anyRequest().authenticated()'a düşer (ali 200); countLeaves'i sıfırdan doğru yazdım
+- Ne takıldı: port yönü (dışarıdan localhost:6000, container'dan db:5432); RUN ile ENTRYPOINT'i ters yazdım; WARN seviyesinde INFO yazılır sandım; SQL'de toplam sayı istenirken yine WHERE ile satır eledim; service metodunda nesneyi bul → değiştir → save → return adımlarını kuramadım
+- Commit: evet
+- Enerji/motivasyon (1-5): 3
+
 ### Gün 66 — 25.12.2026
 - Süre: 3 saat
 - Ne öğrendim (3 madde): Deploy: randevu-api Render'da (Docker), veritabanı Neon'da, aynı kod farklı ortam değişkenleriyle çalışıyor (DB_URL, DB_USERNAME, DB_PASSWORD, JWT_SECRET, PORT), boş veritabanını Flyway V1–V5 kurdu; canlıda bilinen admin şifresini V5'e dokunmadan UPDATE + pgcrypto ile değiştirdim (eski 401, yeni 200) ve deploy'u CI yeşil olma şartına bağladım; LC 112: her düğüm kendi değerini çıkarıp kalanı çocuklarına soruyor + SQL 1731: aynı tabloyu iki kez JOIN'lemek
@@ -575,3 +582,4 @@
 | 8     | 30 Kas – 5 Ara | Tamam           | 83         | Spring API sıfırdan, 2 küçük hata    |
 | 9     | 7 – 17 Ara     | Tamam           | 86.75      | JPA API sıfırdan, yine 1 annotation  |
 | 10    | 17 – 20 Ara    | Tamam           | 79.75      | tahmin çok iyi, service metodu eksik |
+| 11    | 21 – 26 Ara    | Tamam           | 68.5       | port yönü ve service metodu zayıf    |
