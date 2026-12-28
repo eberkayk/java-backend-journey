@@ -45,4 +45,8 @@ public class Appointment {
     public Barber getBarber() {
         return barber;
     }
+
+    public void setBarber(Barber barber) {
+        this.barber = barber;
+    }
 }

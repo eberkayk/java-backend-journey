@@ -62,4 +62,23 @@ public class AppointmentService {
         }
         return repo.findByBarberIdOrderByStartTime(barberId);
     }
+
+    public Appointment changeBarber(int appointmentId, int barberId) {
+        Optional<Appointment> appointment = repo.findById(appointmentId);
+        if (appointment.isEmpty()) {
+            throw new AppointmentNotFoundException(appointmentId);
+        }
+        Optional<Barber> barber = barberRepo.findById(barberId);
+        if (barber.isEmpty()) {
+            throw new BarberNotFoundException(barberId);
+        }
+        if (repo.existsByBarberIdAndStartTime(barberId, appointment.get().getStartTime())) {
+            throw new AppointmentConflictException(appointment.get().getStartTime());
+        }
+        appointment.get().setBarber(barber.get());
+        repo.save(appointment.get());
+        log.info("Appointment barber changed successfully: appointmentId={}, barberId={}", appointmentId, barberId);
+        return appointment.get();
+
+    }
 }

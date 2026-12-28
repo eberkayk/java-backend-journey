@@ -44,4 +44,9 @@ public class AppointmentController {
         service.delete(id);
         return ResponseEntity.noContent().build();
     }
+
+    @PutMapping("/appointments/{id}/barber/{barberId}")
+    Appointment changeAppointmentBarber(@PathVariable int id, @PathVariable int barberId) {
+        return service.changeBarber(id, barberId);
+    }
 }
