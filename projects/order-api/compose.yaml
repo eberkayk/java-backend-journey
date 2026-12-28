@@ -1,0 +1,13 @@
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: orders
+    ports:
+      - "5434:5432"
+    volumes:
+      - order-data:/var/lib/postgresql
+
+volumes:
+  order-data:
