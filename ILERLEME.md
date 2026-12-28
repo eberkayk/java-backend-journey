@@ -20,6 +20,13 @@
 Şablon (her gün sonunda kopyala-doldur):
 
 ```
+### Gün 68 — 28.12.2026
+- Süre: 3 saat
+- Ne öğrendim (3 madde): Değiştiren service metodu: bul → kontrol et → setter → save(nesne) → return; id dolu nesnede save UPDATE yapar, id değişmez (RND-13 çalışıyor); Proje 2 order-api kuruldu, ürünler (ORD-1) ilk denemede hatasız, para BigDecimal / NUMERIC(10,2) ile tutulur; sliding window (LC 643): gireni ekle, çıkanı (nums[i - k]) çıkar + SQL 1174: önce ilk siparişi bul, şartı WHERE'e değil CASE WHEN'in içine yaz
+- Ne takıldı: RND-13'te önce randevuyu değiştirmek yerine yenisini kaydedip eskisini sildim; adresin başındaki / ve @PathVariable isim uyumu; log seviyesinin yönü (INFO açıkken DEBUG yazılmaz); JDBC adresinde host'u unuttum (localhost:5434); DISTINCT'in satırın tamamına baktığı ve AVG içinde CASE WHEN
+- Commit: evet
+- Enerji/motivasyon (1-5): 3
+
 ### Gün 67 — 26.12.2026
 - Süre: 1 saat
 - Ne öğrendim (3 madde): Hafta 11 sınavı 68.5: compose down / down -v / --build farkı ve Flyway sonuçları oturmuş; değiştirilmiş V5 CI'da yeşil olur (boş DB) ama canlıda açılmaz; kural yazılmamış PUT anyRequest().authenticated()'a düşer (ali 200); countLeaves'i sıfırdan doğru yazdım

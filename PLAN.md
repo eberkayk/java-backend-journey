@@ -6,6 +6,7 @@
 > **Revizyon (11 Kasım 2026):** 4–10 Kas ara verildi (Gün 26 algoritması 11 Kas’ta bitti). Gün 27’den itibaren her şey 1 hafta kaydı.
 > **Revizyon (15 Kasım 2026):** Kapı sınavı 72.5/100 (Temeller 72, Exceptions 55, Kod görevi 46; diğer konular ≥ 82). Hafta 5b yapılmadı (öğrencinin kararı) → doğrudan Hafta 6 SQL. Zayıf noktalar (map'te olmayan key / null, spec'teki sıralı-boş-değiştirilemez şartları, checked exception, effectively final, pass-by-value) Hafta 6 ısınmalarında tekrar edilecek.
 > **Revizyon (15 Kasım 2026, 2):** Haftada 1 gün tam izin (burnout önlemi). Varsayılan Pazar; o gün başka bir işe denk gelirse izin günü yer değiştirir. Hafta içeriği 6 güne sığar, haftalık hedef tarihleri değişmez.
+> **Revizyon (26 Aralık 2026):** JSP/Thymeleaf çıkarıldı, SOAP ders yerine tek mülakat sorusu oldu. Mülakat provası Hafta 15'i beklemeden Gün 68'de günde 2-3 soruyla başlıyor. Proje 2'de Redis ve mesaj kuyruğu kalıyor.
 
 ## Başlangıç Seviyesi (29 Eylül 2026)
 
@@ -83,7 +84,10 @@
 ## FAZ 4 — Derinleşme + İkinci Proje (Hafta 12–14) · 28 Ara – 17 Oca
 
 - Proje 2: daha "kurumsal" bir sistem (ör. E-ticaret sipariş servisi): Redis cache, event/mesaj kuyruğu temeli (RabbitMQ veya Kafka tanıtım), transaction yönetimi, idempotency
-- SOAP'a kısa bakış (Türk bankaları için), JSP/Thymeleaf'e 1 günlük bakış
+- Mülakat provası: Gün 68'den itibaren her gün 2-3 soru (SOAP ile REST farkı da bu sorulardan biri)
+- Her gün boş sayfadan bir service metodu (kısa, ipuçsuz)
+- Haftada bir ipuçsuz LeetCode (planı öğrenci kurar)
+- Düzenli başvuru (gönderilenler: Peak, Alstom, SNI, TEB)
 - Git ileri: branch stratejisi, PR, rebase, conflict çözme
 - Linux temelleri, temel ağ (TCP/IP, DNS, HTTPS)
 
