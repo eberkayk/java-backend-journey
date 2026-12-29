@@ -30,4 +30,9 @@ public class ProductController {
     List<Product> getProducts() {
         return service.findAll();
     }
+
+    @PutMapping("/products/{id}/stock")
+    Product updateStock(@PathVariable int id, @Valid @RequestBody UpdateStockRequest req) {
+        return service.addStock(id, req.amount());
+    }
 }

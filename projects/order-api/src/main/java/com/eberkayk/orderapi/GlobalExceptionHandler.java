@@ -20,4 +20,14 @@ public class GlobalExceptionHandler {
                 e.getBindingResult().getFieldErrors().getFirst().getField() + " " +
                 e.getBindingResult().getFieldErrors().getFirst().getDefaultMessage()));
     }
+
+    @ExceptionHandler(OrderNotFoundException.class)
+    ResponseEntity<ErrorResponse> handleNotFound(OrderNotFoundException e) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(new ErrorResponse(404, e.getMessage()));
+    }
+
+    @ExceptionHandler(InsufficientStockException.class)
+    ResponseEntity<ErrorResponse> handleInsufficientStock(InsufficientStockException e) {
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(new ErrorResponse(409, e.getMessage()));
+    }
 }

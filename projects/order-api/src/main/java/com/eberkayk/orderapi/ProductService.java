@@ -30,4 +30,14 @@ public class ProductService {
         return repo.save(new Product(name, price, stock));
     }
 
+    public Product addStock(int productId, Integer amount) {
+        Optional<Product> product = repo.findById(productId);
+        if (product.isEmpty()) {
+            throw new ProductNotFoundException(productId);
+        }
+        product.get().setStock(product.get().getStock() + amount);
+        repo.save(product.get());
+        return product.get();
+    }
+
 }
