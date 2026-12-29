@@ -20,6 +20,13 @@
 Şablon (her gün sonunda kopyala-doldur):
 
 ```
+### Gün 69 — 29.12.2026
+- Süre: 3 saat
+- Ne öğrendim (3 madde): Sipariş verme (ORD-3): ürünü bul → stok kontrolü (409) → toplam fiyat → stoğu düşür → siparişi kaydet; `@Transactional`: iki kaydın arasında hata çıkınca stok yanlış düşüyordu (14 → 12), ekleyince geri alındı (12 → 12), RuntimeException geri alır ama checked exception almaz; ArrayList dizi tutar (get O(1)), LinkedList düğüm tutar (get O(n)) + LC 1876 ipuçsuz Accepted
+- Ne takıldı: addStock'ta save ve return'ü unuttum; create'in parametrelerine müşterinin göndermediği şeyleri yazmaya başladım; setStock(-quantity) yazdım (setter yerine yazar, çıkarmaz); controller'da @Valid'i unuttum, 400 yerine 500 döndü; GROUP BY'ın içine MIN yazdım; SQL 550'de JOIN'e player_id şartını koymadım
+- Commit: evet
+- Enerji/motivasyon (1-5): 3
+
 ### Gün 68 — 28.12.2026
 - Süre: 3 saat
 - Ne öğrendim (3 madde): Değiştiren service metodu: bul → kontrol et → setter → save(nesne) → return; id dolu nesnede save UPDATE yapar, id değişmez (RND-13 çalışıyor); Proje 2 order-api kuruldu, ürünler (ORD-1) ilk denemede hatasız, para BigDecimal / NUMERIC(10,2) ile tutulur; sliding window (LC 643): gireni ekle, çıkanı (nums[i - k]) çıkar + SQL 1174: önce ilk siparişi bul, şartı WHERE'e değil CASE WHEN'in içine yaz
