@@ -20,6 +20,13 @@
 Şablon (her gün sonunda kopyala-doldur):
 
 ```
+### Gün 70 — 30.12.2026
+- Süre: 2 saat
+- Ne öğrendim (3 madde): Lost update: aynı anda gelen siparişler aynı eski stoğu okuyup birbirinin yazdığını eziyor (20 siparişte stok 50 → 45), `@Transactional` tek başına çözmüyor; satırı kilitlemek: `@Lock(PESSIMISTIC_WRITE)` = `SELECT ... FOR UPDATE`, kilit transaction bitene kadar tutulur, aynı satırı değiştiren bütün metotlar (sipariş, stok, fiyat) kilitle okumalı; LC 121: en düşük fiyatı ve en yüksek kârı tek döngüde tutmak + SQL 180: tabloyu kendisiyle iki kez JOIN'lemek + SOAP ile REST farkı
+- Ne takıldı: LC 121'de min karşılaştırmasının yönünü ters yazdım; SQL 180'de l3'ün şartını (id + 2) l2'ye yazdım, aynı sayı şartını unuttum
+- Commit: evet
+- Enerji/motivasyon (1-5): 4
+
 ### Gün 69 — 29.12.2026
 - Süre: 3 saat
 - Ne öğrendim (3 madde): Sipariş verme (ORD-3): ürünü bul → stok kontrolü (409) → toplam fiyat → stoğu düşür → siparişi kaydet; `@Transactional`: iki kaydın arasında hata çıkınca stok yanlış düşüyordu (14 → 12), ekleyince geri alındı (12 → 12), RuntimeException geri alır ama checked exception almaz; ArrayList dizi tutar (get O(1)), LinkedList düğüm tutar (get O(n)) + LC 1876 ipuçsuz Accepted
