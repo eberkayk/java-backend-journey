@@ -20,7 +20,7 @@ public class OrderService {
 
     @Transactional
     public Order create(int productId, int quantity) {
-        Optional<Product> product = productRepo.findById(productId);
+        Optional<Product> product = productRepo.findWithLockById(productId);
         if (product.isEmpty()) {
             throw new ProductNotFoundException(productId);
         }

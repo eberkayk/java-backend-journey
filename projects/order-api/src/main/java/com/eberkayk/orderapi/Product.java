@@ -44,4 +44,8 @@ public class Product {
     public void setStock(Integer stock) {
         this.stock = stock;
     }
+
+    public void setPrice(BigDecimal price) {
+        this.price = price;
+    }
 }

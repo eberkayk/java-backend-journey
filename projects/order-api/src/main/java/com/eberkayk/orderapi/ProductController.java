@@ -35,4 +35,9 @@ public class ProductController {
     Product updateStock(@PathVariable int id, @Valid @RequestBody UpdateStockRequest req) {
         return service.addStock(id, req.amount());
     }
+
+    @PutMapping("/products/{id}/price")
+    Product changePrice(@PathVariable int id, @Valid @RequestBody ChangePriceRequest req) {
+        return service.changePrice(id, req.price());
+    }
 }

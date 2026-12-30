@@ -1,6 +1,7 @@
 package com.eberkayk.orderapi;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -30,12 +31,24 @@ public class ProductService {
         return repo.save(new Product(name, price, stock));
     }
 
+    @Transactional
     public Product addStock(int productId, Integer amount) {
-        Optional<Product> product = repo.findById(productId);
+        Optional<Product> product = repo.findWithLockById(productId);
         if (product.isEmpty()) {
             throw new ProductNotFoundException(productId);
         }
         product.get().setStock(product.get().getStock() + amount);
+        repo.save(product.get());
+        return product.get();
+    }
+
+    @Transactional
+    public Product changePrice(int productId, BigDecimal price) {
+        Optional<Product> product = repo.findWithLockById(productId);
+        if (product.isEmpty()) {
+            throw new ProductNotFoundException(productId);
+        }
+        product.get().setPrice(price);
         repo.save(product.get());
         return product.get();
     }
