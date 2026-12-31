@@ -183,5 +183,5 @@ Stok kontrolü cache'ten yapılmaz -> siparişte veritabanından, kilitle okunur
 - [x] E1, E2 Accepted
 - [x] F: M1, M2
 - [x] Commit + push
-- [ ] 2-3 iş başvurusu
+- [x] 2-3 iş başvurusu
 - [x] ILERLEME.md Gün 71
