@@ -20,6 +20,13 @@
 Şablon (her gün sonunda kopyala-doldur):
 
 ```
+### Gün 71 — 31.12.2026
+- Süre: 2 saat
+- Ne öğrendim (3 madde): Redis = bellekte çalışan ayrı program, `@Cacheable("products")` ile ikinci okumada SQL çalışmıyor (nesnenin `Serializable` olması gerekti); stale data: veri değişince cache'teki kopya eski kalıyor, ürünü değiştiren dört metoda `@CacheEvict(key = "#productId")` + 10 dakika TTL; LC 704: binary search, her adımda yarısını elemek + SQL 1393: `SUM(CASE WHEN ...)`
+- Ne takıldı: `@Transactional` olmadan kilitli okumanın hata verdiğini bilmiyordum (kilit yokmuş gibi çalışır sandım); LC 704'te döngü koşulunu `left < right` yazdım, tek eleman kalınca bakmadan bitti; SQL 1393'te önce `UPDATE` ile tabloyu değiştirmeye çalıştım
+- Commit: evet
+- Enerji/motivasyon (1-5): 4
+
 ### Gün 70 — 30.12.2026
 - Süre: 2 saat
 - Ne öğrendim (3 madde): Lost update: aynı anda gelen siparişler aynı eski stoğu okuyup birbirinin yazdığını eziyor (20 siparişte stok 50 → 45), `@Transactional` tek başına çözmüyor; satırı kilitlemek: `@Lock(PESSIMISTIC_WRITE)` = `SELECT ... FOR UPDATE`, kilit transaction bitene kadar tutulur, aynı satırı değiştiren bütün metotlar (sipariş, stok, fiyat) kilitle okumalı; LC 121: en düşük fiyatı ve en yüksek kârı tek döngüde tutmak + SQL 180: tabloyu kendisiyle iki kez JOIN'lemek + SOAP ile REST farkı
