@@ -40,4 +40,9 @@ public class ProductController {
     Product changePrice(@PathVariable int id, @Valid @RequestBody ChangePriceRequest req) {
         return service.changePrice(id, req.price());
     }
+
+    @PutMapping("/products/{id}/name")
+    Product renameProduct(@PathVariable int id, @Valid @RequestBody RenameRequest req) {
+        return service.rename(id, req.name());
+    }
 }

@@ -1,5 +1,6 @@
 package com.eberkayk.orderapi;
 
+import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -19,6 +20,7 @@ public class OrderService {
     }
 
     @Transactional
+    @CacheEvict(cacheNames = "products", key = "#productId")
     public Order create(int productId, int quantity) {
         Optional<Product> product = productRepo.findWithLockById(productId);
         if (product.isEmpty()) {

@@ -1,5 +1,7 @@
 package com.eberkayk.orderapi;
 
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -19,6 +21,7 @@ public class ProductService {
         return repo.findAll();
     }
 
+    @Cacheable("products")
     public Product findById(int id) {
         Optional<Product> product = repo.findById(id);
         if (product.isEmpty()) {
@@ -32,6 +35,7 @@ public class ProductService {
     }
 
     @Transactional
+    @CacheEvict(cacheNames = "products", key = "#productId")
     public Product addStock(int productId, Integer amount) {
         Optional<Product> product = repo.findWithLockById(productId);
         if (product.isEmpty()) {
@@ -43,12 +47,26 @@ public class ProductService {
     }
 
     @Transactional
+    @CacheEvict(cacheNames = "products", key = "#productId")
     public Product changePrice(int productId, BigDecimal price) {
         Optional<Product> product = repo.findWithLockById(productId);
         if (product.isEmpty()) {
             throw new ProductNotFoundException(productId);
         }
         product.get().setPrice(price);
+        repo.save(product.get());
+        return product.get();
+    }
+
+    @Transactional
+    @CacheEvict(cacheNames = "products", key = "#productId")
+    public Product rename(int productId, String name) {
+        Optional<Product> product = repo.findWithLockById(productId);
+        if (product.isEmpty()) {
+            throw new ProductNotFoundException(productId);
+        }
+
+        product.get().setName(name);
         repo.save(product.get());
         return product.get();
     }
