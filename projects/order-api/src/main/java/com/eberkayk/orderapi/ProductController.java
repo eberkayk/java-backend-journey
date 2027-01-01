@@ -1,6 +1,7 @@
 package com.eberkayk.orderapi;
 
 import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -44,5 +45,11 @@ public class ProductController {
     @PutMapping("/products/{id}/name")
     Product renameProduct(@PathVariable int id, @Valid @RequestBody RenameRequest req) {
         return service.rename(id, req.name());
+    }
+
+    @DeleteMapping("/products/{id}")
+    ResponseEntity<Void> deleteProduct(@PathVariable int id) {
+        service.delete(id);
+        return ResponseEntity.noContent().build();
     }
 }
