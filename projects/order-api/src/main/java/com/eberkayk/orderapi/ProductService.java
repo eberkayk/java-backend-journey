@@ -12,9 +12,11 @@ import java.util.Optional;
 @Service
 public class ProductService {
     private final ProductRepository repo;
+    private final OrderRepository orderRepo;
 
-    public ProductService(ProductRepository repo) {
+    public ProductService(ProductRepository repo, OrderRepository orderRepo) {
         this.repo = repo;
+        this.orderRepo = orderRepo;
     }
 
     public List<Product> findAll() {
@@ -69,6 +71,19 @@ public class ProductService {
         product.get().setName(name);
         repo.save(product.get());
         return product.get();
+    }
+
+    @Transactional
+    @CacheEvict(cacheNames = "products", key = "#productId")
+    public void delete(int productId) {
+        Optional<Product> product = repo.findWithLockById(productId);
+        if (product.isEmpty()) {
+            throw new ProductNotFoundException(productId);
+        }
+        if (orderRepo.existsByProductId(productId)) {
+            throw new ProductHasOrdersException(productId);
+        }
+        repo.deleteById(productId);
     }
 
 }

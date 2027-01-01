@@ -30,4 +30,9 @@ public class GlobalExceptionHandler {
     ResponseEntity<ErrorResponse> handleInsufficientStock(InsufficientStockException e) {
         return ResponseEntity.status(HttpStatus.CONFLICT).body(new ErrorResponse(409, e.getMessage()));
     }
+
+    @ExceptionHandler(ProductHasOrdersException.class)
+    ResponseEntity<ErrorResponse> handleProductHasOrders(ProductHasOrdersException e) {
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(new ErrorResponse(409, e.getMessage()));
+    }
 }
