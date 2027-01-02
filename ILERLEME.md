@@ -20,6 +20,13 @@
 Şablon (her gün sonunda kopyala-doldur):
 
 ```
+### Gün 73 — 02.01.2027
+- Süre: 2
+- Ne öğrendim (3 madde): Hafta 12 sınavı 78: service metodunu (ORD-7) boş sayfadan kilit + `@Transactional` + `@CacheEvict` ile yazdım; "toplamda en az 2 ve hiç iptali yok" sorgusunu doğru kurdum; `@Transactional`, lost update ve TTL tahminleri oturmuş
+- Ne takıldı: `equals` var `hashCode` yoksa `contains` false döner (tersini yazdım); log seviyesi `WARN` iken `INFO` yazılmaz, `ERROR` yazılır; normal okuma kilidi beklemez; Redis kapalıyken cache'li GET hata verir; C4'te `if`'i ilk döngünün içine koydum, pencere dolmadan saydı; adreste yine host'u yazmadım
+- Commit: evet
+- Enerji/motivasyon (1-5): 3
+
 ### Gün 72 — 01.01.2027
 - Süre: 2 saat
 - Ne öğrendim (3 madde): Branch + pull request: yeni özellik kendi branch'inde yazılır, GitHub'da PR ile `master`'a alınır, sonra `git pull` gerekir (ORD-6 ürün silme böyle girdi: 204 / 404 / siparişi varsa 409); conflict: iki branch aynı satırı farklı değiştirince Git karar veremez, `git merge master` → doğru hâlini yaz, işaretleri sil → add, commit, push; merge geçmişi korur, rebase commit'leri yeniden yazar, ortak branch'te rebase yapılmaz + LC 35 + SQL 585 (iki sütunlu `IN`)
@@ -618,3 +625,4 @@
 | 9     | 7 – 17 Ara     | Tamam           | 86.75      | JPA API sıfırdan, yine 1 annotation  |
 | 10    | 17 – 20 Ara    | Tamam           | 79.75      | tahmin çok iyi, service metodu eksik |
 | 11    | 21 – 26 Ara    | Tamam           | 68.5       | port yönü ve service metodu zayıf    |
+| 12    | 28 Ara – 2 Oca | Tamam           | 78         | service metodu oldu, log/hash zayıf  |
