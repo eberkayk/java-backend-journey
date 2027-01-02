@@ -172,5 +172,5 @@ git merge --abort       -> merge'den vazgeç (commit'ten önce)
 - [x] D1, D2 Accepted
 - [x] E: M1, M2
 - [x] Commit + push
-- [ ] 2-3 iş başvurusu
+- [x] 2-3 iş başvurusu
 - [x] ILERLEME.md Gün 72
