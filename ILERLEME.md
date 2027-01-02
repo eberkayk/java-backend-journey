@@ -20,6 +20,13 @@
 Şablon (her gün sonunda kopyala-doldur):
 
 ```
+### Gün 72 — 01.01.2027
+- Süre: 2 saat
+- Ne öğrendim (3 madde): Branch + pull request: yeni özellik kendi branch'inde yazılır, GitHub'da PR ile `master`'a alınır, sonra `git pull` gerekir (ORD-6 ürün silme böyle girdi: 204 / 404 / siparişi varsa 409); conflict: iki branch aynı satırı farklı değiştirince Git karar veremez, `git merge master` → doğru hâlini yaz, işaretleri sil → add, commit, push; merge geçmişi korur, rebase commit'leri yeniden yazar, ortak branch'te rebase yapılmaz + LC 35 + SQL 585 (iki sütunlu `IN`)
+- Ne takıldı: `delete` metodunda `@Transactional` ve `@CacheEvict`'i unuttum; sipariş var mı diye bütün siparişleri Java'ya yükledim (`existsByProductId` yeterliydi); handler'da 409 yerine `NO_CONTENT` yazdım, 204 dönünce silindi sandım; LC 35'i kâğıtta yürütürken sınırları yanlış güncelledim
+- Commit: evet
+- Enerji/motivasyon (1-5): 4
+
 ### Gün 71 — 31.12.2026
 - Süre: 2 saat
 - Ne öğrendim (3 madde): Redis = bellekte çalışan ayrı program, `@Cacheable("products")` ile ikinci okumada SQL çalışmıyor (nesnenin `Serializable` olması gerekti); stale data: veri değişince cache'teki kopya eski kalıyor, ürünü değiştiren dört metoda `@CacheEvict(key = "#productId")` + 10 dakika TTL; LC 704: binary search, her adımda yarısını elemek + SQL 1393: `SUM(CASE WHEN ...)`
